@@ -39,10 +39,11 @@ export default function QrPoster() {
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       {/* Cartel para pegar en el local */}
-      <div className="card p-6">
+      {/* Paddings anidados (card + cartel): en móvil se comían el ancho útil */}
+      <div className="card p-4 sm:p-6">
         <div
           id="qr-poster"
-          className="mx-auto max-w-sm rounded-2xl border border-line bg-[#0b0a09] p-8 text-center"
+          className="mx-auto max-w-sm rounded-2xl border border-line bg-[#0b0a09] p-5 text-center sm:p-8"
         >
           <img
             src="/logo.png"
@@ -73,7 +74,7 @@ export default function QrPoster() {
           <p className="mt-1 break-all text-[10px] text-dim">{url}</p>
         </div>
 
-        <div className="no-print mt-6 flex flex-wrap justify-center gap-3">
+        <div className="no-print mt-6 grid gap-3 xs:grid-cols-2 sm:flex sm:flex-wrap sm:justify-center">
           <button type="button" onClick={download} className="btn-primary" disabled={!dataUrl}>
             <DownloadIcon />
             Descargar PNG

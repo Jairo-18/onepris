@@ -112,6 +112,8 @@ const maxWidth = width === 'narrow' ? 'max-w-2xl' : 'max-w-5xl';
     backdrop?.classList.toggle('opacity-0', !open);
     backdrop?.classList.toggle('pointer-events-none', !open);
     openBtn?.setAttribute('aria-expanded', String(open));
+    // Sin esto el fondo sigue scrolleando por debajo del drawer.
+    document.body.classList.toggle('overflow-hidden', open);
   }
 
   openBtn?.addEventListener('click', () => setSidebar(true));
@@ -121,5 +123,12 @@ const maxWidth = width === 'narrow' ? 'max-w-2xl' : 'max-w-5xl';
   backdrop?.addEventListener('click', () => setSidebar(false));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') setSidebar(false);
+  });
+
+  // Al pasar a escritorio la sidebar deja de ser drawer: hay que soltar el
+  // scroll del body o queda bloqueado si se rota el teléfono con el menú abierto.
+  const desktop = window.matchMedia('(min-width: 1024px)');
+  desktop.addEventListener('change', (e) => {
+    if (e.matches) setSidebar(false);
   });
 </script>

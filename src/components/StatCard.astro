@@ -14,11 +14,17 @@ interface Props {
 const { label, value, hint, icon, tone = 'default' } = Astro.props;
 ---
 
-<div class="card p-5">
-  <div class="flex items-start justify-between gap-3">
-    <p class="text-xs font-medium uppercase tracking-wide text-muted">{label}</p>
+<!--
+  Vive en rejillas de 2 columnas en móvil (~150px de ancho), así que el icono
+  se encoge y la etiqueta puede partirse en dos líneas sin empujar nada.
+-->
+<div class="card p-4 sm:p-5">
+  <div class="flex items-start justify-between gap-2">
+    <p class="min-w-0 text-[11px] font-medium uppercase tracking-wide text-muted sm:text-xs">
+      {label}
+    </p>
     <span
-      class={`grid h-9 w-9 place-items-center rounded-lg ${
+      class={`grid h-8 w-8 shrink-0 place-items-center rounded-lg sm:h-9 sm:w-9 ${
         tone === 'accent' ? 'bg-accent-soft text-accent' : 'bg-surface-2 text-muted'
       }`}
     >
@@ -26,6 +32,8 @@ const { label, value, hint, icon, tone = 'default' } = Astro.props;
     </span>
   </div>
 
-  <p class="mt-3 font-display text-4xl leading-none tracking-wide text-ink">{value}</p>
-  {hint && <p class="mt-2 text-xs text-dim">{hint}</p>}
+  <p class="mt-3 font-display text-3xl leading-none tracking-wide text-ink sm:text-4xl">
+    {value}
+  </p>
+  {hint && <p class="mt-2 text-[11px] leading-snug text-dim sm:text-xs">{hint}</p>}
 </div>

@@ -80,7 +80,7 @@ export default function Wheel() {
       {/* ─── Ruleta ─────────────────────────────────────────────────────── */}
       <div className="flex flex-col items-center">
         {/* Selector de período */}
-        <div className="mb-6 inline-grid grid-cols-2 gap-1 rounded-lg border border-line bg-surface-2 p-1">
+        <div className="mb-6 grid w-full max-w-xs grid-cols-2 gap-1 rounded-lg border border-line bg-surface-2 p-1 sm:inline-grid sm:w-auto">
           {(['mensual', 'quincenal'] as const).map((p) => (
             <button
               key={p}
@@ -141,7 +141,7 @@ export default function Wheel() {
                     y={R - (R - 10) * 0.55}
                     textAnchor="middle"
                     fill="#fff"
-                    fontSize="18"
+                    fontSize="22"
                     fontWeight="600"
                   >
                     {shortName(participants[0].name)}
@@ -169,11 +169,11 @@ export default function Wheel() {
                         textAnchor="middle"
                         dominantBaseline="middle"
                         fill={i % 2 === 0 ? '#fff' : '#1a1207'}
-                        fontSize={n > 10 ? 12 : 14}
+                        fontSize={n > 10 ? 16 : 19}
                         fontWeight="700"
                         style={{ pointerEvents: 'none' }}
                       >
-                        {shortName(p.name, n > 10 ? 11 : 14)}
+                        {shortName(p.name, n > 10 ? 10 : 13)}
                       </text>
                     </g>
                   );

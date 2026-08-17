@@ -80,7 +80,7 @@ export default function ResultsPanel() {
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
         {/* ─── Ganador ──────────────────────────────────────────────────── */}
-        <section className="animate-pop overflow-hidden rounded-2xl bg-brand p-8 text-white shadow-glow sm:p-10">
+        <section className="animate-pop overflow-hidden rounded-2xl bg-brand p-5 text-white shadow-glow sm:p-8 lg:p-10">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] opacity-90">
             {raffle.name}
           </p>
@@ -88,21 +88,23 @@ export default function ResultsPanel() {
           {winner ? (
             <>
               <div className="mt-6 flex flex-col items-center text-center">
-                <div className="grid h-24 w-24 place-items-center rounded-full bg-black/25 font-display text-4xl leading-none tracking-wide">
+                <div className="grid h-20 w-20 place-items-center rounded-full bg-black/25 font-display text-3xl leading-none tracking-wide sm:h-24 sm:w-24 sm:text-4xl">
                   {initials(winner.name)}
                 </div>
 
                 <p className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] opacity-90">
                   Ganador
                 </p>
-                <h2 className="mt-1 font-display text-5xl leading-none tracking-wide sm:text-6xl">
+                {/* Un nombre largo a 48px se salía de la tarjeta en un móvil angosto */}
+                <h2 className="mt-1 font-display text-4xl leading-none tracking-wide [overflow-wrap:anywhere] xs:text-5xl sm:text-6xl">
                   {winner.name}
                 </h2>
 
                 <p className="mt-4 text-sm opacity-90">{prize?.title ?? 'Premio por definir'}</p>
               </div>
 
-              <dl className="mt-8 grid grid-cols-3 gap-3 border-t border-white/25 pt-5 text-center">
+              {/* El celular iba con `truncate` y en móvil se leía "+57 300…" */}
+              <dl className="mt-8 grid grid-cols-3 gap-2 border-t border-white/25 pt-5 text-center sm:gap-3">
                 <div>
                   <dt className="text-[10px] uppercase tracking-wide opacity-80">Puntos</dt>
                   <dd className="mt-1 font-display text-2xl leading-none tracking-wide">
@@ -111,15 +113,19 @@ export default function ResultsPanel() {
                 </div>
                 <div>
                   <dt className="text-[10px] uppercase tracking-wide opacity-80">Celular</dt>
-                  <dd className="mt-1 truncate text-xs font-medium">{winner.phone}</dd>
+                  <dd className="mt-1 text-xs font-medium leading-snug">{winner.phone}</dd>
                 </div>
                 <div>
                   <dt className="text-[10px] uppercase tracking-wide opacity-80">Sorteado</dt>
-                  <dd className="mt-1 text-xs font-medium">{formatDate(raffle.date)}</dd>
+                  <dd className="mt-1 text-xs font-medium leading-snug">
+                    {formatDate(raffle.date)}
+                  </dd>
                 </div>
               </dl>
 
-              <p className="mt-4 truncate text-center text-xs opacity-80">{winner.email}</p>
+              <p className="mt-4 text-center text-xs opacity-80 [overflow-wrap:anywhere]">
+                {winner.email}
+              </p>
             </>
           ) : (
             <p className="mt-6 text-center text-sm opacity-90">

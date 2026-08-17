@@ -185,6 +185,38 @@ Cosas que no estaban en el brief y se resolvieron al construir:
   slot `header`). La usan `AdminLayout` y `AppLayout`, así que el patrón de
   drawer-en-móvil / fija-en-escritorio vive en un solo sitio.
 
+## 10.1 Pasada de responsive en el admin (2026-08-17)
+
+El cliente probó `/admin` desde el celular y el resultado era malo. Arreglado:
+
+- **`.input` a 16px en móvil** (`text-base sm:text-sm`). Era la causa raíz del
+  peor síntoma: por debajo de 16px iOS hace **zoom automático** al enfocar un
+  campo y descuadra la pantalla entera.
+- **`.btn` con `min-h-11`** (44px) hasta `sm` — objetivo táctil. Igual en los
+  botones sueltos de premios y sorteos.
+- **Breakpoint `xs: 420px`** añadido: el salto de 0 a `sm` (640px) dejaba sin
+  cubrir el rango de 360–420px, que es donde vive el problema.
+- **Drawer:** bloquea el scroll del body al abrirse (antes el fondo se movía por
+  debajo) y se libera al pasar a escritorio. `max-w-[85vw]` para que siempre se
+  vea el backdrop.
+- **Títulos `h1`:** `text-3xl` en móvil en vez de `text-4xl`, con
+  `overflow-wrap:anywhere` — "USUARIOS Y PUNTOS" desbordaba.
+- **Dashboard:** métricas en 2 columnas desde móvil (apiladas eran una tira de
+  scroll) y el feed pone la hora debajo del mensaje en vez de al lado.
+- **Modales:** anclados abajo tipo hoja, scrollables y con `safe-area-inset` —
+  centrados y sin scroll, el teclado tapaba el botón de guardar.
+- **Ruleta:** tipografía de los segmentos de 12/14 a 16/19. El SVG de 460px se
+  escala a ~320px en móvil, así que los nombres quedaban a ~8px reales.
+- **Resultados:** nombre del ganador `text-4xl` en móvil y sin `truncate` en el
+  celular (se leía "+57 300…").
+- **Fecha + período** apilados por debajo de `xs`: un `input[type=date]` no cabe
+  en media columna de 360px.
+
+**No verificado en un navegador real** — no había herramientas de browser en la
+sesión. Confirmado sólo a nivel de CSS compilado (que `min-h-11`, el media query
+de `xs` y el override de `.input` existen en el bundle) y con `astro check` +
+build limpios.
+
 ## 11. Pendientes / decisiones abiertas
 
 - [x] ~~`/public/logo.png`~~ — entregado por el cliente el 2026-08-15.

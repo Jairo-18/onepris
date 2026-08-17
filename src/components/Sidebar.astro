@@ -23,7 +23,7 @@ const pathname = Astro.url.pathname;
 -->
 <aside
   id={id}
-  class="fixed inset-y-0 left-0 z-40 flex w-72 -translate-x-full flex-col border-r border-line bg-surface transition-transform duration-200 lg:translate-x-0"
+  class="fixed inset-y-0 left-0 z-40 flex w-72 max-w-[85vw] -translate-x-full flex-col border-r border-line bg-surface transition-transform duration-200 lg:max-w-none lg:translate-x-0"
 >
   <div class="flex min-h-16 items-center justify-between gap-3 border-b border-line px-5 py-3">
     <slot name="header" />
@@ -43,7 +43,7 @@ const pathname = Astro.url.pathname;
     </p>
   </div>
 
-  <nav class="flex-1 space-y-1 overflow-y-auto px-3 pb-4">
+  <nav class="flex-1 space-y-1 overflow-y-auto overscroll-contain px-3 pb-4">
     {
       items.map((item) => {
         const active = isActive(item.href, pathname);

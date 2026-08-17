@@ -30,7 +30,8 @@ const kindIcon: Record<ActivityKind, IconName> = {
   heading="DASHBOARD GENERAL"
   subtitle="Resumen del período vigente."
 >
-  <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  <!-- 2 columnas ya desde móvil: apiladas eran una tira de scroll sin fin -->
+  <div class="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
     <StatCard
       label="Usuarios activos"
       value={activeUsers.length}
@@ -70,12 +71,20 @@ const kindIcon: Record<ActivityKind, IconName> = {
       <ul class="divide-y divide-line">
         {
           feed.map((item) => (
-            <li class="flex items-center gap-3 px-5 py-3.5">
+            <li class="flex items-start gap-3 px-4 py-3.5 sm:items-center sm:px-5">
               <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-surface-2 text-accent">
                 <Icon name={kindIcon[item.kind]} size={16} />
               </span>
-              <span class="min-w-0 flex-1 truncate text-sm text-ink">{item.message}</span>
-              <span class="shrink-0 text-xs text-dim">{formatDateTime(item.date)}</span>
+              {/* En móvil la hora va debajo del mensaje: en línea lo dejaba en 3 palabras */}
+              <span class="min-w-0 flex-1 text-sm text-ink">
+                <span class="block sm:truncate">{item.message}</span>
+                <span class="mt-0.5 block text-xs text-dim sm:hidden">
+                  {formatDateTime(item.date)}
+                </span>
+              </span>
+              <span class="hidden shrink-0 text-xs text-dim sm:block">
+                {formatDateTime(item.date)}
+              </span>
             </li>
           ))
         }

@@ -3,6 +3,11 @@ export default {
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,ts,tsx}'],
   theme: {
     extend: {
+      // `xs` para afinar el rango de móviles angostos (360–420px), donde el
+      // salto de 0 a `sm` (640px) se queda corto.
+      screens: {
+        xs: '420px',
+      },
       colors: {
         // Fondo y superficies — "street food nocturno"
         bg: '#0b0a09',

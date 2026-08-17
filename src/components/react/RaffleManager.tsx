@@ -59,7 +59,7 @@ export default function RaffleManager() {
   return (
     <div className="grid gap-6 lg:grid-cols-[380px_minmax(0,1fr)] lg:items-start">
       {/* ─── Formulario ─────────────────────────────────────────────────── */}
-      <form ref={formRef} onSubmit={handleSubmit} className="card p-5 lg:sticky lg:top-6">
+      <form ref={formRef} onSubmit={handleSubmit} className="card p-4 sm:p-5 lg:sticky lg:top-6">
         <h2 className="mb-5 font-display text-2xl leading-none tracking-wide text-ink">
           NUEVO SORTEO
         </h2>
@@ -93,7 +93,8 @@ export default function RaffleManager() {
             </select>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          {/* Apilado en móvil: un input `date` no cabe en media columna de 360px */}
+          <div className="grid gap-4 xs:grid-cols-2 xs:gap-3">
             <div>
               <label className="label" htmlFor="r-date">
                 Fecha
@@ -180,7 +181,7 @@ export default function RaffleManager() {
                       onChange={(e) =>
                         updateRaffle(raffle.id, { status: e.target.value as RaffleStatus })
                       }
-                      className="rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-xs text-muted"
+                      className="min-h-11 rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-xs text-muted sm:min-h-0"
                       aria-label={`Estado de ${raffle.name}`}
                     >
                       <option value="programado">Programado</option>
@@ -202,7 +203,7 @@ export default function RaffleManager() {
                 <button
                   type="button"
                   onClick={() => handleDelete(raffle)}
-                  className="rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-muted transition-colors hover:border-primary hover:text-primary"
+                  className="min-h-11 rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-muted transition-colors hover:border-primary hover:text-primary sm:min-h-0"
                 >
                   Eliminar
                 </button>

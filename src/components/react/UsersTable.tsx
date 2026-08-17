@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { useStore } from '@/lib/useStore';
 import { assignPoints } from '@/lib/users.service';
 import { formatNumber, initials } from '@/lib/format';
@@ -30,9 +30,9 @@ export default function UsersTable() {
 
   return (
     <div>
-      {/* Barra de acciones */}
-      <div className="mb-5 flex flex-wrap items-center gap-3">
-        <div className="relative min-w-[220px] flex-1">
+      {/* Barra de acciones: buscador arriba y botones al 50% en móvil */}
+      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="relative sm:min-w-[220px] sm:flex-1">
           <svg
             className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-dim"
             width="17"
@@ -56,18 +56,20 @@ export default function UsersTable() {
           />
         </div>
 
-        <button type="button" className="btn-ghost" onClick={() => setScanning(true)}>
-          Escanear código
-        </button>
+        <div className="grid grid-cols-2 gap-3 sm:flex sm:gap-3">
+          <button type="button" className="btn-ghost" onClick={() => setScanning(true)}>
+            Escanear código
+          </button>
 
-        <button
-          type="button"
-          className="btn-primary"
-          onClick={() => setTarget(filtered[0] ?? users[0] ?? null)}
-          disabled={users.length === 0}
-        >
-          Asignar puntos
-        </button>
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={() => setTarget(filtered[0] ?? users[0] ?? null)}
+            disabled={users.length === 0}
+          >
+            Asignar puntos
+          </button>
+        </div>
       </div>
 
       {toast && (
@@ -333,9 +335,19 @@ function Modal({
   onClose: () => void;
   children: ReactNode;
 }) {
+  // Bloquea el scroll del fondo mientras el modal está abierto.
+  useEffect(() => {
+    document.body.classList.add('overflow-hidden');
+    return () => document.body.classList.remove('overflow-hidden');
+  }, []);
+
   return (
+    /*
+      En móvil el modal se ancla abajo y puede scrollear: centrado con el
+      teclado abierto dejaba el botón de guardar fuera de pantalla.
+    */
     <div
-      className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto overscroll-contain bg-black/70 p-0 sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -343,7 +355,7 @@ function Modal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-md animate-pop rounded-xl border border-line bg-surface p-5 shadow-card">
+      <div className="my-auto w-full max-w-md animate-pop rounded-t-2xl border border-line bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-card sm:rounded-xl sm:pb-5">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="font-display text-2xl leading-none tracking-wide text-ink">{title}</h2>
           <button

@@ -55,18 +55,24 @@
     @apply rounded-xl border border-line bg-surface;
   }
 
+  /*
+    16px en móvil a propósito: por debajo de eso iOS hace zoom automático al
+    enfocar el campo y descuadra toda la pantalla. Desde sm volvemos a 14px.
+  */
   .input {
-    @apply w-full rounded-lg border border-line bg-surface-2 px-3 py-2.5 text-sm text-ink
-           placeholder:text-dim focus:border-accent focus:outline-none;
+    @apply w-full rounded-lg border border-line bg-surface-2 px-3 py-2.5 text-base text-ink
+           placeholder:text-dim focus:border-accent focus:outline-none sm:text-sm;
   }
 
   .label {
     @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-muted;
   }
 
+  /* min-h-11 (44px) = objetivo táctil cómodo en móvil. */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm
-           font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2.5
+           text-sm font-semibold transition-colors disabled:cursor-not-allowed
+           disabled:opacity-50 sm:min-h-0;
   }
   .btn-primary {
     @apply btn bg-primary text-white hover:bg-[#c9301f];

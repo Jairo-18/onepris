@@ -79,7 +79,7 @@ export default function PrizeManager() {
   return (
     <div className="grid gap-6 lg:grid-cols-[380px_minmax(0,1fr)] lg:items-start">
       {/* ─── Formulario ─────────────────────────────────────────────────── */}
-      <form ref={formRef} onSubmit={handleSubmit} className="card p-5 lg:sticky lg:top-6">
+      <form ref={formRef} onSubmit={handleSubmit} className="card p-4 sm:p-5 lg:sticky lg:top-6">
         <h2 className="mb-5 font-display text-2xl leading-none tracking-wide text-ink">
           {editing ? 'EDITAR PREMIO' : 'NUEVO PREMIO'}
         </h2>
@@ -139,7 +139,8 @@ export default function PrizeManager() {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          {/* Apilado en móvil: un input `date` no cabe en media columna de 360px */}
+          <div className="grid gap-4 xs:grid-cols-2 xs:gap-3">
             <div>
               <label className="label" htmlFor="prize-date">
                 Fecha del sorteo
@@ -240,14 +241,14 @@ export default function PrizeManager() {
                       setEditing(prize);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="flex-1 rounded-lg border border-line px-3 py-2 text-xs font-semibold text-muted transition-colors hover:border-accent hover:text-accent"
+                    className="min-h-11 flex-1 rounded-lg border border-line px-3 py-2 text-xs font-semibold text-muted transition-colors hover:border-accent hover:text-accent sm:min-h-0"
                   >
                     Editar
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDelete(prize)}
-                    className="flex-1 rounded-lg border border-line px-3 py-2 text-xs font-semibold text-muted transition-colors hover:border-primary hover:text-primary"
+                    className="min-h-11 flex-1 rounded-lg border border-line px-3 py-2 text-xs font-semibold text-muted transition-colors hover:border-primary hover:text-primary sm:min-h-0"
                   >
                     Eliminar
                   </button>
