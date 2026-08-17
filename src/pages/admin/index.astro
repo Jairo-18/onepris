@@ -1,0 +1,139 @@
+---
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import StatCard from '@/components/StatCard.astro';
+import Icon from '@/components/Icon.astro';
+import { listUsers } from '@/lib/users.service';
+import { listActivePrizes } from '@/lib/prizes.service';
+import { getNextRaffle, getRafflePrizeTitle } from '@/lib/raffles.service';
+import { getState } from '@/lib/store';
+import { formatNumber, formatDate, formatDateTime, daysUntil } from '@/lib/format';
+import type { ActivityKind } from '@/types';
+import type { IconName } from '@/components/icons';
+
+const users = listUsers();
+const activeUsers = users.filter((u) => u.monthPoints > 0);
+const pointsThisMonth = users.reduce((sum, u) => sum + u.monthPoints, 0);
+const activePrizes = listActivePrizes();
+const nextRaffle = getNextRaffle();
+const feed = getState().activity.slice(0, 8);
+
+const kindIcon: Record<ActivityKind, IconName> = {
+  puntos: 'points',
+  registro: 'user',
+  premio: 'gift',
+  sorteo: 'raffle',
+};
+---
+
+<AdminLayout
+  title="Dashboard"
+  heading="DASHBOARD GENERAL"
+  subtitle="Resumen del período vigente."
+>
+  <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <StatCard
+      label="Usuarios activos"
+      value={activeUsers.length}
+      hint={`${users.length} registrados en total`}
+      icon="users"
+    />
+    <StatCard
+      label="Puntos del mes"
+      value={formatNumber(pointsThisMonth)}
+      hint="Otorgados en el período"
+      icon="points"
+      tone="accent"
+    />
+    <StatCard
+      label="Próximo sorteo"
+      value={nextRaffle ? `${daysUntil(nextRaffle.date)}d` : '—'}
+      hint={nextRaffle ? formatDate(nextRaffle.date) : 'Sin sorteos programados'}
+      icon="raffle"
+    />
+    <StatCard
+      label="Premios activos"
+      value={activePrizes.length}
+      hint="Publicados para los clientes"
+      icon="gift"
+    />
+  </div>
+
+  <div class="mt-6 grid gap-6 lg:grid-cols-3">
+    <!-- Actividad reciente -->
+    <section class="card lg:col-span-2">
+      <div class="border-b border-line px-5 py-4">
+        <h2 class="font-display text-2xl leading-none tracking-wide text-ink">
+          ACTIVIDAD RECIENTE
+        </h2>
+      </div>
+
+      <ul class="divide-y divide-line">
+        {
+          feed.map((item) => (
+            <li class="flex items-center gap-3 px-5 py-3.5">
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-surface-2 text-accent">
+                <Icon name={kindIcon[item.kind]} size={16} />
+              </span>
+              <span class="min-w-0 flex-1 truncate text-sm text-ink">{item.message}</span>
+              <span class="shrink-0 text-xs text-dim">{formatDateTime(item.date)}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Panel lateral: sorteo en curso + accesos -->
+    <div class="space-y-6">
+      {
+        nextRaffle && (
+          <section class="overflow-hidden rounded-xl bg-brand p-5 text-white shadow-glow">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] opacity-90">
+              Sorteo en curso
+            </p>
+            <h3 class="mt-1.5 font-display text-3xl leading-none tracking-wide">
+              {nextRaffle.name}
+            </h3>
+            <p class="mt-2 text-sm opacity-90">{getRafflePrizeTitle(nextRaffle)}</p>
+            <p class="mt-3 border-t border-white/25 pt-3 text-xs opacity-90">
+              {formatDate(nextRaffle.date)} · faltan {daysUntil(nextRaffle.date)} días
+            </p>
+            <a
+              href="/admin/ruleta"
+              class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-black/25 px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-black/35"
+            >
+              Ir a la ruleta
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </section>
+        )
+      }
+
+      <section class="card p-5">
+        <h3 class="mb-3 text-sm font-semibold text-ink">Acciones rápidas</h3>
+        <div class="space-y-2">
+          <a
+            href="/admin/usuarios"
+            class="flex items-center gap-3 rounded-lg border border-line px-3 py-2.5 text-sm text-muted transition-colors hover:border-accent hover:text-ink"
+          >
+            <Icon name="plus" size={16} class="text-accent" />
+            Asignar puntos
+          </a>
+          <a
+            href="/admin/qr"
+            class="flex items-center gap-3 rounded-lg border border-line px-3 py-2.5 text-sm text-muted transition-colors hover:border-accent hover:text-ink"
+          >
+            <Icon name="qr" size={16} class="text-accent" />
+            Código QR de registro
+          </a>
+          <a
+            href="/admin/premios"
+            class="flex items-center gap-3 rounded-lg border border-line px-3 py-2.5 text-sm text-muted transition-colors hover:border-accent hover:text-ink"
+          >
+            <Icon name="gift" size={16} class="text-accent" />
+            Crear un premio
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+</AdminLayout>

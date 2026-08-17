@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AuthTabs from '@/components/react/AuthTabs';
+---
+
+<BaseLayout title="Iniciar sesión">
+  <!-- Tarjeta centrada: full-bleed en móvil, con marco y sombra en escritorio -->
+  <div class="flex min-h-screen items-center justify-center px-4 py-10 sm:px-6">
+    <div class="w-full max-w-md">
+      <div class="mb-8 text-center">
+        <img
+          src="/logo.png"
+          alt="Salchi One Pris"
+          width="112"
+          height="112"
+          class="mx-auto h-24 w-24 rounded-full object-cover sm:h-28 sm:w-28"
+        />
+        <h1 class="mt-4 font-display text-3xl leading-none tracking-wide text-ink sm:text-4xl">
+          SALCHI <span class="text-accent">ONE PRIS</span>
+        </h1>
+        <p class="mt-2 text-sm text-muted">Tus puntos, tus sorteos.</p>
+      </div>
+
+      <div class="sm:card sm:p-8">
+        <!-- client:only — la pestaña inicial depende de ?registro=1 -->
+        <AuthTabs client:only="react" />
+      </div>
+
+      <p class="mt-8 text-center text-xs text-dim">
+        <a href="/" class="hover:text-muted">← Volver al inicio</a>
+      </p>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,13 @@
+---
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import ResultsPanel from '@/components/react/ResultsPanel';
+---
+
+<AdminLayout
+  title="Resultados"
+  heading="RESULTADOS DEL SORTEO"
+  subtitle="El ganador del último sorteo finalizado y su lista de participantes."
+>
+  <!-- client:only — el estado se rehidrata desde sessionStorage en el cliente -->
+  <ResultsPanel client:only="react" />
+</AdminLayout>

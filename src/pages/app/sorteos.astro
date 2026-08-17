@@ -1,0 +1,126 @@
+---
+import AppLayout from '@/layouts/AppLayout.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import Icon from '@/components/Icon.astro';
+import {
+  getNextRaffle,
+  listRaffles,
+  listFinishedRaffles,
+  getRafflePrizeTitle,
+} from '@/lib/raffles.service';
+import { getPrize } from '@/lib/prizes.service';
+import { getUser } from '@/lib/users.service';
+import { formatDate, daysUntil } from '@/lib/format';
+
+const active = getNextRaffle();
+const activePrize = active ? getPrize(active.prizeId) : undefined;
+const previous = listFinishedRaffles();
+const upcoming = listRaffles().filter((r) => r.status !== 'finalizado' && r.id !== active?.id);
+---
+
+<AppLayout title="Sorteos" heading="SORTEOS">
+  {
+    active && (
+      <section class="animate-pop overflow-hidden rounded-2xl border border-line bg-surface lg:grid lg:grid-cols-2 lg:items-stretch">
+        {activePrize && (
+          <img
+            src={activePrize.image}
+            alt={activePrize.title}
+            class="h-40 w-full object-cover lg:h-full lg:min-h-[280px]"
+            loading="lazy"
+          />
+        )}
+
+        <div class="p-4 lg:p-7">
+          <div class="flex items-center justify-between gap-3">
+            <StatusBadge status={active.status} />
+            <span class="text-xs text-dim">{active.period}</span>
+          </div>
+
+          <h2 class="mt-3 font-display text-2xl leading-tight tracking-wide text-ink">
+            {active.name}
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            Premio: <strong class="text-ink">{getRafflePrizeTitle(active)}</strong>
+          </p>
+
+          <div class="mt-4 flex items-center gap-2 rounded-lg bg-surface-2 px-3 py-2.5">
+            <Icon name="raffle" size={16} class="text-accent" />
+            <span class="text-xs text-muted">
+              Se sortea el {formatDate(active.date)} — faltan{' '}
+              <strong class="text-accent">{daysUntil(active.date)} días</strong>
+            </span>
+          </div>
+
+          <p class="mt-3 flex items-start gap-2 text-xs leading-relaxed text-dim">
+            <Icon name="check" size={14} class="mt-0.5 text-accent" />
+            <span>
+              Participas automáticamente por tener puntos en el período. No hay que hacer nada más.
+            </span>
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    upcoming.length > 0 && (
+      <section class="mt-8">
+        <h2 class="mb-3 font-display text-2xl leading-none tracking-wide text-ink lg:text-3xl">
+          PRÓXIMOS
+        </h2>
+        <div class="grid gap-3 sm:grid-cols-2">
+          {upcoming.map((raffle) => (
+            <article class="card p-4">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <h3 class="truncate text-sm font-semibold text-ink">{raffle.name}</h3>
+                  <p class="mt-0.5 truncate text-xs text-muted">
+                    {getRafflePrizeTitle(raffle)}
+                  </p>
+                  <p class="mt-1 text-[11px] text-dim">{formatDate(raffle.date)}</p>
+                </div>
+                <StatusBadge status={raffle.status} />
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="mt-8">
+    <h2 class="mb-3 font-display text-2xl leading-none tracking-wide text-ink lg:text-3xl">
+      ANTERIORES
+    </h2>
+
+    <div class="grid gap-3 sm:grid-cols-2">
+      {
+        previous.map((raffle) => {
+          const winner = raffle.winnerId ? getUser(raffle.winnerId) : undefined;
+          return (
+            <article class="card p-4">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <h3 class="truncate text-sm font-semibold text-ink">{raffle.name}</h3>
+                  <p class="mt-0.5 truncate text-xs text-muted">{getRafflePrizeTitle(raffle)}</p>
+                  <p class="mt-1 text-[11px] text-dim">{formatDate(raffle.date)}</p>
+                </div>
+                <StatusBadge status={raffle.status} />
+              </div>
+
+              {winner && (
+                <div class="mt-3 flex items-center gap-2 rounded-lg bg-surface-2 px-3 py-2">
+                  <Icon name="trophy" size={15} class="text-accent" />
+                  <span class="truncate text-xs text-muted">
+                    Ganó <strong class="text-ink">{winner.name}</strong>
+                  </span>
+                </div>
+              )}
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+</AppLayout>

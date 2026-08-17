@@ -1,0 +1,119 @@
+---
+import AppLayout from '@/layouts/AppLayout.astro';
+import ProgressBar from '@/components/ProgressBar.astro';
+import PrizeCard from '@/components/PrizeCard.astro';
+import Icon from '@/components/Icon.astro';
+import { getCurrentUser, getRanking } from '@/lib/users.service';
+import { getNextRaffle } from '@/lib/raffles.service';
+import { listActivePrizes } from '@/lib/prizes.service';
+import { formatNumber, formatDate, daysUntil } from '@/lib/format';
+
+const user = getCurrentUser();
+const nextRaffle = getNextRaffle();
+const ranking = getRanking();
+const position = ranking.findIndex((u) => u.id === user.id) + 1;
+const leader = ranking[0];
+
+// Progreso relativo al líder del período: da una meta concreta y siempre < 100%.
+const progress = leader ? (user.monthPoints / leader.monthPoints) * 100 : 0;
+const gap = leader ? Math.max(0, leader.monthPoints - user.monthPoints) : 0;
+
+const prizesInPlay = listActivePrizes().filter(
+  (p) => !nextRaffle || p.raffleDate === nextRaffle.date
+);
+const fallbackPrizes = prizesInPlay.length ? prizesInPlay : listActivePrizes().slice(0, 3);
+---
+
+<AppLayout title="Mis puntos" heading="MIS PUNTOS">
+  <!-- Puntos + progreso: apilados en móvil, lado a lado en escritorio -->
+  <div class="grid gap-4 lg:grid-cols-2 lg:items-start">
+    <div class="animate-pop overflow-hidden rounded-2xl bg-brand p-5 text-white shadow-glow lg:p-7">
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] opacity-90">
+        Puntos de este mes
+      </p>
+      <p class="mt-1 font-display text-6xl leading-none tracking-wide lg:text-7xl">
+        {formatNumber(user.monthPoints)}
+      </p>
+
+      <div class="mt-4 flex items-center justify-between border-t border-white/25 pt-3 text-xs">
+        <span class="opacity-90">Total histórico: {formatNumber(user.totalPoints)}</span>
+        <a href="/app/ranking" class="inline-flex items-center gap-1 font-semibold hover:underline">
+          Puesto #{position}
+          <Icon name="arrow-right" size={13} />
+        </a>
+      </div>
+    </div>
+
+    <section class="card p-4 lg:p-6">
+      {
+        nextRaffle ? (
+          <>
+            <div class="mb-3 flex items-start justify-between gap-3">
+              <div>
+                <p class="text-sm font-semibold text-ink">{nextRaffle.name}</p>
+                <p class="mt-0.5 text-xs text-dim">
+                  {formatDate(nextRaffle.date)} · faltan {daysUntil(nextRaffle.date)} días
+                </p>
+              </div>
+              <span class="shrink-0 rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-accent">
+                Ya participas
+              </span>
+            </div>
+
+            <ProgressBar
+              value={progress}
+              label="Tu avance frente al líder"
+              hint={`${formatNumber(user.monthPoints)} / ${formatNumber(leader.monthPoints)}`}
+            />
+
+            <p class="mt-3 text-xs leading-relaxed text-muted">
+              {gap > 0
+                ? `Te faltan ${formatNumber(gap)} puntos para alcanzar el primer puesto.`
+                : '¡Vas de primero en el período! Mantén el ritmo.'}
+            </p>
+          </>
+        ) : (
+          <p class="text-sm text-muted">No hay sorteos programados por ahora.</p>
+        )
+      }
+    </section>
+  </div>
+
+  <!-- Premios en juego: lista compacta en móvil, tarjetas en escritorio -->
+  <section class="mt-8">
+    <div class="mb-3 flex items-center justify-between">
+      <h2 class="font-display text-2xl leading-none tracking-wide text-ink lg:text-3xl">
+        PREMIOS EN JUEGO
+      </h2>
+      <a href="/app/premios" class="text-xs text-accent hover:underline">Ver todos</a>
+    </div>
+
+    <div class="space-y-3 lg:hidden">
+      {fallbackPrizes.map((prize) => <PrizeCard prize={prize} variant="compact" />)}
+    </div>
+
+    <div class="hidden gap-5 lg:grid lg:grid-cols-3">
+      {fallbackPrizes.map((prize) => <PrizeCard prize={prize} />)}
+    </div>
+  </section>
+
+  <!-- Accesos rápidos -->
+  <section class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+    <a href="/app/historial" class="card flex items-center gap-3 p-4 hover:border-accent">
+      <Icon name="history" size={20} class="text-accent" />
+      <span class="text-sm font-medium text-ink">Mi historial</span>
+    </a>
+    <a href="/app/sorteos" class="card flex items-center gap-3 p-4 hover:border-accent">
+      <Icon name="raffle" size={20} class="text-accent" />
+      <span class="text-sm font-medium text-ink">Sorteos</span>
+    </a>
+    <a href="/app/ranking" class="card hidden items-center gap-3 p-4 hover:border-accent lg:flex">
+      <Icon name="trophy" size={20} class="text-accent" />
+      <span class="text-sm font-medium text-ink">Puntaje global</span>
+    </a>
+    <a href="/app/perfil" class="card hidden items-center gap-3 p-4 hover:border-accent lg:flex">
+      <Icon name="user" size={20} class="text-accent" />
+      <span class="text-sm font-medium text-ink">Mi perfil</span>
+    </a>
+  </section>
+</AppLayout>

@@ -1,0 +1,27 @@
+---
+import type { RaffleStatus } from '@/types';
+
+interface Props {
+  status: RaffleStatus;
+}
+
+const { status } = Astro.props;
+
+const styles: Record<RaffleStatus, string> = {
+  activo: 'bg-accent-soft text-accent',
+  programado: 'bg-surface-2 text-muted',
+  finalizado: 'bg-primary-soft text-primary',
+};
+
+const labels: Record<RaffleStatus, string> = {
+  activo: 'Activo',
+  programado: 'Programado',
+  finalizado: 'Finalizado',
+};
+---
+
+<span
+  class={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide ${styles[status]}`}
+>
+  {labels[status]}
+</span>

@@ -1,0 +1,22 @@
+---
+import Logo from './Logo.astro';
+---
+
+<header class="sticky top-0 z-30 border-b border-line/80 bg-bg/85 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+    <Logo size={38} withText />
+
+    <nav class="hidden items-center gap-8 text-sm text-muted md:flex">
+      <a href="/#como-funciona" class="transition-colors hover:text-ink">Cómo funciona</a>
+      <a href="/#premios" class="transition-colors hover:text-ink">Premios</a>
+      <a href="/app" class="transition-colors hover:text-ink">Mis puntos</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="/login" class="hidden text-sm text-muted transition-colors hover:text-ink sm:block">
+        Iniciar sesión
+      </a>
+      <a href="/login?registro=1" class="btn-primary">Regístrate</a>
+    </div>
+  </div>
+</header>

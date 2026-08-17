@@ -1,0 +1,19 @@
+---
+import AppLayout from '@/layouts/AppLayout.astro';
+import Icon from '@/components/Icon.astro';
+import ProfileForm from '@/components/react/ProfileForm';
+---
+
+<AppLayout title="Mi perfil" heading="MI PERFIL" width="narrow">
+  <!-- client:only — el estado se rehidrata desde sessionStorage en el cliente -->
+  <ProfileForm client:only="react" />
+
+  <a
+    href="/app/password"
+    class="card mt-4 flex items-center gap-3 p-4 hover:border-accent"
+  >
+    <Icon name="lock" size={18} class="text-accent" />
+    <span class="flex-1 text-sm font-medium text-ink">Cambiar contraseña</span>
+    <Icon name="arrow-right" size={16} class="text-dim" />
+  </a>
+</AppLayout>

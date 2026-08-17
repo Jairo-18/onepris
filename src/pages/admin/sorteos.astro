@@ -1,0 +1,13 @@
+---
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import RaffleManager from '@/components/react/RaffleManager';
+---
+
+<AdminLayout
+  title="Gestión de sorteos"
+  heading="GESTIÓN DE SORTEOS"
+  subtitle="Programa los sorteos del mes y de cada quincena."
+>
+  <!-- client:only — el estado se rehidrata desde sessionStorage en el cliente -->
+  <RaffleManager client:only="react" />
+</AdminLayout>

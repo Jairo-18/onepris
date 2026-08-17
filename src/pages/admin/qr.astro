@@ -1,0 +1,13 @@
+---
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import QrPoster from '@/components/react/QrPoster';
+---
+
+<AdminLayout
+  title="Código QR"
+  heading="CÓDIGO QR DE REGISTRO"
+  subtitle="Un solo código para que cualquier cliente se registre en segundos."
+>
+  <!-- client:only — el QR se genera con window.location.origin -->
+  <QrPoster client:only="react" />
+</AdminLayout>

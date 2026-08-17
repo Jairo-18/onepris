@@ -1,0 +1,30 @@
+# Nunca copiar dependencias ni artefactos locales al contexto de build
+node_modules
+dist
+.astro
+
+# Git / metadatos
+.git
+.gitignore
+.github
+
+# Herramientas y editores
+.claude
+.vscode
+.idea
+*.swp
+
+# Entorno
+.env
+.env.*
+!.env.example
+
+# Docs y varios (no hacen falta para el build)
+CONTEXT.md
+README.md
+Dockerfile
+.dockerignore
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

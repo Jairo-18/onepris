@@ -1,0 +1,13 @@
+---
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import Wheel from '@/components/react/Wheel';
+---
+
+<AdminLayout
+  title="Ruleta"
+  heading="RULETA DE PREMIOS"
+  subtitle="Participan automáticamente todos los usuarios con puntos en el período."
+>
+  <!-- client:only — el estado se rehidrata desde sessionStorage en el cliente -->
+  <Wheel client:only="react" />
+</AdminLayout>

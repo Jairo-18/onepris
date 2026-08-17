@@ -1,0 +1,13 @@
+---
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import UsersTable from '@/components/react/UsersTable';
+---
+
+<AdminLayout
+  title="Usuarios"
+  heading="USUARIOS Y PUNTOS"
+  subtitle="Busca al cliente y súmale los puntos de su compra."
+>
+  <!-- client:only — el estado se rehidrata desde sessionStorage en el cliente -->
+  <UsersTable client:only="react" />
+</AdminLayout>

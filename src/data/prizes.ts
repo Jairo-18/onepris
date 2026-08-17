@@ -1,0 +1,58 @@
+import type { Prize } from '@/types';
+
+export const prizes: Prize[] = [
+  {
+    id: 'p1',
+    title: 'Combo Familiar Salchi',
+    description: 'Salchipapa familiar + 4 gaseosas + porción de nachos con queso.',
+    image: 'https://picsum.photos/seed/salchi-combo/640/480',
+    raffleDate: '2026-08-31',
+    period: 'mensual',
+    active: true,
+  },
+  {
+    id: 'p2',
+    title: 'Audífonos Inalámbricos',
+    description: 'Audífonos bluetooth con estuche de carga y cancelación de ruido.',
+    image: 'https://picsum.photos/seed/salchi-audio/640/480',
+    raffleDate: '2026-08-31',
+    period: 'mensual',
+    active: true,
+  },
+  {
+    id: 'p3',
+    title: 'Salchipapas Gratis por un Mes',
+    description: 'Una salchipapa personal por semana durante todo un mes.',
+    image: 'https://picsum.photos/seed/salchi-mes/640/480',
+    raffleDate: '2026-08-31',
+    period: 'mensual',
+    active: true,
+  },
+  {
+    id: 'p4',
+    title: 'Camiseta Salchi One Pris',
+    description: 'Camiseta oficial edición fuego, estampado serigrafiado premium.',
+    image: 'https://picsum.photos/seed/salchi-tee/640/480',
+    raffleDate: '2026-08-15',
+    period: 'quincenal',
+    active: true,
+  },
+  {
+    id: 'p5',
+    title: 'Bono de $100.000',
+    description: 'Bono redimible en cualquier pedido del local durante 60 días.',
+    image: 'https://picsum.photos/seed/salchi-bono/640/480',
+    raffleDate: '2026-08-15',
+    period: 'quincenal',
+    active: true,
+  },
+  {
+    id: 'p6',
+    title: 'Parlante Bluetooth',
+    description: 'Parlante portátil resistente al agua, 12 horas de batería.',
+    image: 'https://picsum.photos/seed/salchi-parlante/640/480',
+    raffleDate: '2026-07-31',
+    period: 'mensual',
+    active: false,
+  },
+];

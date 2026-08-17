@@ -1,0 +1,154 @@
+---
+import PublicLayout from '@/layouts/PublicLayout.astro';
+import PrizeCard from '@/components/PrizeCard.astro';
+import Icon from '@/components/Icon.astro';
+import { listActivePrizes } from '@/lib/prizes.service';
+import { getNextRaffle } from '@/lib/raffles.service';
+import { formatDate, daysUntil } from '@/lib/format';
+
+const featured = listActivePrizes().slice(0, 4);
+const nextRaffle = getNextRaffle();
+
+const steps = [
+  {
+    n: '01',
+    title: 'Compra y regístrate',
+    body: 'Escanea el código QR del local o regístrate desde tu celular. Toma menos de un minuto.',
+  },
+  {
+    n: '02',
+    title: 'Acumula puntos',
+    body: 'Cada pedido suma puntos a tu cuenta. Nosotros te los cargamos al momento de pagar.',
+  },
+  {
+    n: '03',
+    title: 'Participa en el sorteo',
+    body: 'Si tienes puntos en el período, entras automáticamente. Sin formularios ni letra pequeña.',
+  },
+];
+---
+
+<PublicLayout title="Puntos y sorteos">
+  <!-- ─── HERO ─────────────────────────────────────────────────────────── -->
+  <section class="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:pt-20">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div class="animate-fade-up">
+        <span
+          class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-accent"
+        >
+          <Icon name="raffle" size={14} />
+          {
+            nextRaffle
+              ? `Próximo sorteo: ${formatDate(nextRaffle.date)}`
+              : 'Sorteos mensuales y quincenales'
+          }
+        </span>
+
+        <h1
+          class="mt-5 font-display text-6xl leading-[0.92] tracking-wide text-ink sm:text-7xl lg:text-8xl"
+        >
+          CADA SALCHIPAPA<br />
+          <span class="bg-brand bg-clip-text text-transparent">TE ACERCA AL PREMIO</span>
+        </h1>
+
+        <p class="mt-6 max-w-lg text-lg leading-relaxed text-muted">
+          Acumula puntos con cada pedido y participa automáticamente en nuestros sorteos.
+          Sin tarjetas, sin apps que instalar, sin complicaciones.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/login?registro=1" class="btn-primary px-6 py-3 text-base">
+            Regístrate gratis
+            <Icon name="arrow-right" size={18} />
+          </a>
+          <a href="#como-funciona" class="btn-ghost px-6 py-3 text-base">Cómo funciona</a>
+        </div>
+
+        {
+          nextRaffle && (
+            <p class="mt-6 text-sm text-dim">
+              Faltan <strong class="text-accent">{daysUntil(nextRaffle.date)} días</strong> para
+              el {nextRaffle.name.toLowerCase()}.
+            </p>
+          )
+        }
+      </div>
+
+      <div class="relative">
+        <div
+          class="absolute -inset-4 rounded-[2rem] bg-brand opacity-20 blur-3xl"
+          aria-hidden="true"
+        >
+        </div>
+        <img
+          src="https://picsum.photos/seed/salchi-hero/900/900"
+          alt="Salchipapa de Salchi One Pris"
+          width="900"
+          height="900"
+          class="relative aspect-square w-full rounded-2xl border border-line object-cover shadow-card"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CÓMO FUNCIONA ────────────────────────────────────────────────── -->
+  <section id="como-funciona" class="border-y border-line bg-surface/30 py-20">
+    <div class="mx-auto max-w-6xl px-5">
+      <h2 class="font-display text-5xl leading-none tracking-wide text-ink">CÓMO FUNCIONA</h2>
+      <p class="mt-3 max-w-xl text-muted">Tres pasos. Eso es todo.</p>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {
+          steps.map((step) => (
+            <div class="card p-6">
+              <span class="font-display text-5xl leading-none tracking-wide text-accent">
+                {step.n}
+              </span>
+              <h3 class="mt-4 text-lg font-semibold text-ink">{step.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{step.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PREMIOS ──────────────────────────────────────────────────────── -->
+  <section id="premios" class="py-20">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display text-5xl leading-none tracking-wide text-ink">
+            PREMIOS DESTACADOS
+          </h2>
+          <p class="mt-3 max-w-xl text-muted">Lo que está en juego este período.</p>
+        </div>
+        <a href="/app/premios" class="btn-ghost">
+          Ver todos
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {featured.map((prize) => <PrizeCard prize={prize} />)}
+      </div>
+
+      <div class="mt-14 overflow-hidden rounded-2xl border border-line bg-surface p-8 sm:p-12">
+        <div class="flex flex-wrap items-center justify-between gap-6">
+          <div>
+            <h3 class="font-display text-4xl leading-none tracking-wide text-ink">
+              ¿LISTO PARA SUMAR?
+            </h3>
+            <p class="mt-2 max-w-md text-muted">
+              Regístrate ahora y tus próximos pedidos empiezan a contar.
+            </p>
+          </div>
+          <a href="/login?registro=1" class="btn-accent px-6 py-3 text-base">
+            Crear mi cuenta
+            <Icon name="arrow-right" size={18} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</PublicLayout>

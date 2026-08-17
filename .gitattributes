@@ -1,0 +1,13 @@
+# Normaliza saltos de línea: el repo guarda LF, Windows trabaja con CRLF.
+# Evita que el build en Docker (Linux) reciba CRLF.
+* text=auto eol=lf
+
+# Binarios: no tocar
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary

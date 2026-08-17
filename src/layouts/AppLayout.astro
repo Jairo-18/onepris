@@ -1,0 +1,125 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Sidebar from '@/components/Sidebar.astro';
+import Icon from '@/components/Icon.astro';
+import { userNav } from '@/lib/nav';
+import { getCurrentUser } from '@/lib/users.service';
+import { initials } from '@/lib/format';
+
+interface Props {
+  title: string;
+  /** Título visible; por defecto usa `title`. */
+  heading?: string;
+  /** Flecha de volver en la barra móvil (en escritorio manda la sidebar). */
+  back?: string;
+  /**
+   * Ancho máximo del contenido en escritorio. Las pantallas de formulario usan
+   * uno estrecho; las de listas y tarjetas, uno amplio.
+   */
+  width?: 'narrow' | 'wide';
+}
+
+const { title, heading, back, width = 'wide' } = Astro.props;
+const user = getCurrentUser();
+const maxWidth = width === 'narrow' ? 'max-w-2xl' : 'max-w-5xl';
+---
+
+<BaseLayout title={title}>
+  <!-- Sidebar: fija en escritorio, drawer en móvil -->
+  <Sidebar
+    id="user-sidebar"
+    items={userNav}
+    sectionLabel="Mi cuenta"
+    footer={{ href: '/', label: 'Cerrar sesión', icon: 'logout' }}
+  >
+    <div slot="header" class="flex min-w-0 items-center gap-3">
+      <span
+        class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand text-xs font-bold text-white"
+      >
+        {initials(user.name)}
+      </span>
+      <span class="min-w-0">
+        <span class="block truncate text-sm font-semibold text-ink">{user.name}</span>
+        <span class="block truncate text-xs text-dim">{user.email}</span>
+      </span>
+    </div>
+  </Sidebar>
+
+  <div
+    data-sidebar-backdrop
+    class="pointer-events-none fixed inset-0 z-30 bg-black/60 opacity-0 transition-opacity duration-200 lg:hidden"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="lg:pl-72">
+    <!-- Barra superior: sólo móvil -->
+    <header
+      class="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-line bg-bg/95 px-4 backdrop-blur lg:hidden"
+    >
+      {
+        back ? (
+          <a href={back} class="rounded-lg p-1.5 text-muted hover:text-ink" aria-label="Volver">
+            <Icon name="arrow-left" size={20} />
+          </a>
+        ) : (
+          <button
+            type="button"
+            data-open-sidebar
+            class="rounded-lg p-1.5 text-muted hover:text-ink"
+            aria-label="Abrir menú"
+            aria-controls="user-sidebar"
+            aria-expanded="false"
+          >
+            <Icon name="menu" size={20} />
+          </button>
+        )
+      }
+
+      <h1 class="flex-1 truncate font-display text-xl leading-none tracking-wide text-ink">
+        {heading ?? title}
+      </h1>
+
+      <a
+        href="/app/perfil"
+        class="grid h-9 w-9 place-items-center rounded-full bg-brand text-xs font-bold text-white"
+        aria-label="Mi perfil"
+      >
+        {initials(user.name)}
+      </a>
+    </header>
+
+    <main class={`mx-auto ${maxWidth} px-4 pb-16 pt-5 sm:px-6 lg:px-10 lg:pb-20 lg:pt-10`}>
+      <!-- Encabezado grande: sólo escritorio (en móvil vive en la barra) -->
+      <h1
+        class="mb-7 hidden font-display text-4xl leading-none tracking-wide text-ink lg:block lg:text-5xl"
+      >
+        {heading ?? title}
+      </h1>
+
+      <slot />
+    </main>
+  </div>
+</BaseLayout>
+
+<script>
+  const sidebar = document.getElementById('user-sidebar');
+  const backdrop = document.querySelector<HTMLElement>('[data-sidebar-backdrop]');
+  const openBtn = document.querySelector<HTMLElement>('[data-open-sidebar]');
+
+  function setSidebar(open: boolean) {
+    sidebar?.classList.toggle('-translate-x-full', !open);
+    backdrop?.classList.toggle('opacity-0', !open);
+    backdrop?.classList.toggle('pointer-events-none', !open);
+    openBtn?.setAttribute('aria-expanded', String(open));
+  }
+
+  openBtn?.addEventListener('click', () => setSidebar(true));
+  document
+    .querySelector('[data-close-sidebar]')
+    ?.addEventListener('click', () => setSidebar(false));
+  backdrop?.addEventListener('click', () => setSidebar(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setSidebar(false);
+  });
+</script>

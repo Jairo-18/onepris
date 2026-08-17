@@ -1,0 +1,50 @@
+import type { Raffle } from '@/types';
+
+export const raffles: Raffle[] = [
+  {
+    id: 'r1',
+    name: 'Sorteo de Agosto',
+    date: '2026-08-31',
+    prizeId: 'p1',
+    period: 'mensual',
+    status: 'activo',
+  },
+  {
+    id: 'r2',
+    name: 'Quincena Fuego — 2da de Agosto',
+    date: '2026-08-15',
+    prizeId: 'p4',
+    period: 'quincenal',
+    status: 'programado',
+  },
+  {
+    id: 'r3',
+    name: 'Sorteo de Julio',
+    date: '2026-07-31',
+    prizeId: 'p6',
+    period: 'mensual',
+    status: 'finalizado',
+    winnerId: 'u2',
+    participantIds: ['u1', 'u2', 'u3', 'u4', 'u6', 'u9'],
+  },
+  {
+    id: 'r4',
+    name: 'Quincena Fuego — 1ra de Julio',
+    date: '2026-07-15',
+    prizeId: 'p5',
+    period: 'quincenal',
+    status: 'finalizado',
+    winnerId: 'u6',
+    participantIds: ['u1', 'u3', 'u5', 'u6', 'u8'],
+  },
+  {
+    id: 'r5',
+    name: 'Sorteo de Junio',
+    date: '2026-06-30',
+    prizeId: 'p2',
+    period: 'mensual',
+    status: 'finalizado',
+    winnerId: 'u3',
+    participantIds: ['u1', 'u2', 'u3', 'u7', 'u9', 'u10'],
+  },
+];

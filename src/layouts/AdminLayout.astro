@@ -1,0 +1,86 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Sidebar from '@/components/Sidebar.astro';
+import Icon from '@/components/Icon.astro';
+import Logo from '@/components/Logo.astro';
+import { adminNav } from '@/lib/nav';
+
+interface Props {
+  title: string;
+  heading: string;
+  subtitle?: string;
+}
+
+const { title, heading, subtitle } = Astro.props;
+---
+
+<BaseLayout title={title}>
+  <Sidebar
+    id="admin-sidebar"
+    items={adminNav}
+    sectionLabel="Administración"
+    footer={{ href: '/app', label: 'Ver como cliente', icon: 'logout' }}
+  >
+    <Logo slot="header" size={34} withText />
+  </Sidebar>
+
+  <!-- Backdrop del drawer en móvil -->
+  <div
+    data-sidebar-backdrop
+    class="pointer-events-none fixed inset-0 z-30 bg-black/60 opacity-0 transition-opacity duration-200 lg:hidden"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="lg:pl-72">
+    <!-- Barra superior (sólo móvil/tablet) -->
+    <header
+      class="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-line bg-bg/95 px-4 backdrop-blur lg:hidden"
+    >
+      <button
+        type="button"
+        data-open-sidebar
+        class="rounded-lg p-2 text-muted hover:text-ink"
+        aria-label="Abrir menú"
+        aria-controls="admin-sidebar"
+        aria-expanded="false"
+      >
+        <Icon name="menu" size={22} />
+      </button>
+      <Logo size={32} withText />
+    </header>
+
+    <main class="mx-auto max-w-6xl px-5 py-8 lg:px-10 lg:py-10">
+      <div class="mb-8">
+        <h1 class="font-display text-4xl leading-none tracking-wide text-ink lg:text-5xl">
+          {heading}
+        </h1>
+        {subtitle && <p class="mt-2 text-sm text-muted">{subtitle}</p>}
+      </div>
+
+      <slot />
+    </main>
+  </div>
+</BaseLayout>
+
+<script>
+  const sidebar = document.getElementById('admin-sidebar');
+  const backdrop = document.querySelector<HTMLElement>('[data-sidebar-backdrop]');
+  const openBtn = document.querySelector<HTMLElement>('[data-open-sidebar]');
+
+  function setSidebar(open: boolean) {
+    sidebar?.classList.toggle('-translate-x-full', !open);
+    backdrop?.classList.toggle('opacity-0', !open);
+    backdrop?.classList.toggle('pointer-events-none', !open);
+    openBtn?.setAttribute('aria-expanded', String(open));
+  }
+
+  openBtn?.addEventListener('click', () => setSidebar(true));
+  document
+    .querySelector('[data-close-sidebar]')
+    ?.addEventListener('click', () => setSidebar(false));
+  backdrop?.addEventListener('click', () => setSidebar(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setSidebar(false);
+  });
+</script>

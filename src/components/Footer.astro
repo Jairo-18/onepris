@@ -1,0 +1,27 @@
+---
+import Logo from './Logo.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line bg-surface/40">
+  <div
+    class="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between"
+  >
+    <div class="space-y-2">
+      <Logo size={36} withText />
+      <p class="text-sm text-dim">Puntos, sorteos y salchipapas. Así de simple.</p>
+    </div>
+
+    <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+      <a href="/#como-funciona" class="hover:text-ink">Cómo funciona</a>
+      <a href="/#premios" class="hover:text-ink">Premios</a>
+      <a href="/login" class="hover:text-ink">Iniciar sesión</a>
+      <a href="/admin" class="hover:text-ink">Panel admin</a>
+    </nav>
+  </div>
+
+  <div class="border-t border-line/60 px-5 py-4 text-center text-xs text-dim">
+    © {year} Salchi One Pris
+  </div>
+</footer>

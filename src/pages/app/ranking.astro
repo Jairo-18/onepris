@@ -1,0 +1,72 @@
+---
+import AppLayout from '@/layouts/AppLayout.astro';
+import { getRanking, getCurrentUser } from '@/lib/users.service';
+import { formatNumber, initials } from '@/lib/format';
+
+const ranking = getRanking();
+const me = getCurrentUser();
+const myPosition = ranking.findIndex((u) => u.id === me.id) + 1;
+
+/** Oro / plata / bronce para el podio; el resto usa el estilo neutro. */
+const medals: Record<number, string> = {
+  1: 'bg-[#f2941f] text-[#1a1207]',
+  2: 'bg-[#c3c8cc] text-[#14181a]',
+  3: 'bg-[#b06a34] text-[#160d05]',
+};
+---
+
+<AppLayout title="Puntaje global" heading="PUNTAJE GLOBAL" width="narrow">
+  <p class="mb-4 text-sm text-muted">
+    Ranking por puntos del período. Vas de <strong class="text-accent">#{myPosition}</strong>
+    entre {ranking.length} participantes.
+  </p>
+
+  <ol class="space-y-2">
+    {
+      ranking.map((user, i) => {
+        const pos = i + 1;
+        const isMe = user.id === me.id;
+        return (
+          <li
+            class={`flex items-center gap-3 rounded-xl border p-3 transition-colors ${
+              isMe ? 'border-accent bg-accent-soft' : 'border-line bg-surface'
+            }`}
+          >
+            <span
+              class={`grid h-8 w-8 shrink-0 place-items-center rounded-full font-display text-base leading-none ${
+                medals[pos] ?? 'bg-surface-2 text-muted'
+              }`}
+            >
+              {pos}
+            </span>
+
+            <span
+              class={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-[11px] font-bold ${
+                isMe ? 'bg-brand text-white' : 'bg-surface-2 text-muted'
+              }`}
+            >
+              {initials(user.name)}
+            </span>
+
+            <span class="min-w-0 flex-1">
+              <span class="block truncate text-sm font-semibold text-ink">
+                {user.name}
+                {isMe && <span class="ml-1.5 text-[11px] font-normal text-accent">(tú)</span>}
+              </span>
+              <span class="block truncate text-[11px] text-dim">
+                {formatNumber(user.totalPoints)} pts históricos
+              </span>
+            </span>
+
+            <span class="shrink-0 text-right">
+              <span class="block font-display text-xl leading-none tracking-wide text-accent">
+                {formatNumber(user.monthPoints)}
+              </span>
+              <span class="block text-[10px] uppercase tracking-wide text-dim">pts</span>
+            </span>
+          </li>
+        );
+      })
+    }
+  </ol>
+</AppLayout>

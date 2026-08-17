@@ -1,0 +1,13 @@
+---
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import PrizeManager from '@/components/react/PrizeManager';
+---
+
+<AdminLayout
+  title="Gestión de premios"
+  heading="GESTIÓN DE PREMIOS"
+  subtitle="Crea, edita y elimina los premios que verán los clientes."
+>
+  <!-- client:only — el estado se rehidrata desde sessionStorage en el cliente -->
+  <PrizeManager client:only="react" />
+</AdminLayout>
