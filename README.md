@@ -191,7 +191,11 @@ build multi-etapa:
 
 1. **Create Application** → tipo **Docker / Dockerfile** (no Nixpacks).
 2. Conecta el repositorio y elige la rama `main`.
-3. **Build Path:** `/` · **Dockerfile Path:** `Dockerfile`.
+3. **Build Path:** `/` · **Dockerfile Path:** `Dockerfile` ·
+   **Docker Build Stage:** `production` (o déjalo vacío).
+   La etapa final del `Dockerfile` se llama `production` justo por esto: si
+   Dokploy manda `--target production` y la etapa no existe, el build falla con
+   `target stage "production" could not be found`.
 4. **Domains** → añade `onepris.somosmandalo.com`, **Container Port: 80**,
    activa **HTTPS** (Let's Encrypt). Traefik termina el TLS; el contenedor
    habla HTTP plano por dentro, que es lo correcto.

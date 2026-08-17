@@ -221,6 +221,10 @@ sesión) — queda pendiente que el cliente lo revise con `npm run dev`.
 - **Estrategia:** el sitio es estático, así que el `Dockerfile` es multi-etapa:
   `node:24-alpine` compila → `nginx:1.27-alpine` sirve `dist/` en el puerto 80.
   Traefik (Dokploy) termina el TLS por delante.
+- **La etapa final se llama `production`**, no `runtime`: Dokploy construye con
+  `--target production` y el primer deploy falló con
+  `target stage "production" could not be found`. Si se renombra la etapa, hay
+  que vaciar o ajustar el campo *Docker Build Stage* en la UI de Dokploy.
 - **`nginx.conf`:** `try_files` con fallback a `$uri/index.html` porque Astro
   genera rutas en carpeta; `/_astro/*` cacheado 1 año como `immutable` y el HTML
   con `no-cache`; `absolute_redirect off` para no filtrar el puerto interno en
