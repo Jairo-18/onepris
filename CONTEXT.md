@@ -89,7 +89,7 @@ Historial · Mi perfil · Cambiar contraseña.
 
 | Ruta | Contenido |
 |---|---|
-| `/login` | Pestañas **Iniciar sesión** / **Registrarme**. Login: correo o celular + contraseña + "¿Olvidaste tu contraseña?". Registro: nombre, correo, celular, contraseña, dirección (opcional) → pantalla "Verifica tu correo" (simulada) |
+| `/login` | Pestañas **Iniciar sesión** / **Registrarme**. **Modo demo (2026-08-17): se entra sin contraseña ni registro** — cualquier submit, incluso vacío, lleva a `/app`. Los formularios siguen visibles. El registro sólo muestra "Verifica tu correo" (simulada) si se escribió un correo |
 | `/app` | **Mis puntos** — tarjeta con puntos del mes (gradiente), barra de progreso al próximo sorteo, lista de premios en juego |
 | `/app/sorteos` | Sorteo activo destacado + lista de anteriores con estado |
 | `/app/premios` | Premios del período con imagen y descripción |
@@ -227,6 +227,11 @@ sesión) — queda pendiente que el cliente lo revise con `npm run dev`.
   los redirects detrás del proxy. Las cabeceras de seguridad se repiten en cada
   `location` porque nginx **no** hereda `add_header` en bloques que declaran los
   suyos.
+- **Acceso abierto (decisión del cliente, 2026-08-17):** el login no pide
+  credenciales y `/admin` tampoco está protegido. Es una demo pública en un
+  dominio real: **cualquiera que llegue a la URL puede asignar puntos y girar la
+  ruleta.** Aceptable mientras los datos sean mocks; hay que cerrarlo antes de
+  meter usuarios reales (ver `AuthTabs.tsx`, la validación está anotada).
 - **Cuando llegue el backend:** habrá que pasar a `@astrojs/node`
   (`output: 'server'`) y cambiar la etapa de runtime por
   `node ./dist/server/entry.mjs`. Anotado también en el README.

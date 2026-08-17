@@ -3,14 +3,19 @@ import { useState, type FormEvent } from 'react';
 type Tab = 'login' | 'registro';
 
 /**
- * Login / Registro. Sin backend: el submit sólo valida en cliente y navega.
- * El registro muestra la pantalla "Verifica tu correo" (envío simulado).
+ * Login / Registro. Sin backend: el submit no valida nada y navega.
+ *
+ * MODO DEMO (pedido por el cliente): se entra sin contraseña y sin registro.
+ * Los formularios están, pero cualquier submit —incluso vacío— lleva a `/app`.
+ * El registro sólo muestra la pantalla "Verifica tu correo" si escribieron un
+ * correo; si no, entra directo.
  *
  * Se monta con `client:only` porque la pestaña inicial depende de la query
  * string (`/login?registro=1`, que es a donde apunta el QR del local) y en un
  * build estático esa query no existe hasta que la página corre en el navegador.
  *
- * → Conectar: POST /api/auth/login y POST /api/auth/register en `submit()`.
+ * → Al conectar el backend: restaurar la validación y llamar a
+ *   POST /api/auth/login y POST /api/auth/register aquí.
  */
 export default function AuthTabs() {
   const [tab, setTab] = useState<Tab>(() =>
@@ -25,36 +30,21 @@ export default function AuthTabs() {
 
   function handleLogin(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const identifier = String(data.get('identifier') ?? '').trim();
-    const password = String(data.get('password') ?? '');
-
-    if (!identifier || !password) {
-      setError('Completa ambos campos para continuar.');
-      return;
-    }
-    // → POST /api/auth/login
+    // Demo: sin credenciales. → POST /api/auth/login
     window.location.href = '/app';
   }
 
   function handleRegister(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const name = String(data.get('name') ?? '').trim();
     const email = String(data.get('email') ?? '').trim();
-    const phone = String(data.get('phone') ?? '').trim();
-    const password = String(data.get('password') ?? '');
 
-    if (!name || !email || !phone || !password) {
-      setError('Nombre, correo, celular y contraseña son obligatorios.');
-      return;
-    }
-    if (password.length < 6) {
-      setError('La contraseña debe tener al menos 6 caracteres.');
-      return;
-    }
-    // → POST /api/auth/register + envío del correo de verificación
+    // Demo: sin campos obligatorios. → POST /api/auth/register
     setError('');
+    if (!email) {
+      window.location.href = '/app';
+      return;
+    }
     setRegistered(email);
   }
 
@@ -119,6 +109,10 @@ export default function AuthTabs() {
             Entrar
           </button>
 
+          <p className="text-center text-xs text-dim">
+            Demo abierta: puedes entrar sin llenar nada.
+          </p>
+
           <p className="text-center">
             <a href="/login" className="text-sm text-accent hover:underline">
               ¿Olvidaste tu contraseña?
@@ -163,7 +157,7 @@ export default function AuthTabs() {
               name="password"
               type="password"
               className="input"
-              placeholder="Mínimo 6 caracteres"
+              placeholder="••••••••"
               autoComplete="new-password"
             />
           </div>
